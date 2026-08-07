@@ -1,0 +1,162 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/app.gd" id="1_app"]
+[ext_resource type="Script" path="res://scripts/ladder.gd" id="2_ladder"]
+[ext_resource type="PackedScene" path="res://scenes/team_row.tscn" id="3_row"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.157, 0.169, 0.212, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="App" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_app")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.114, 0.125, 0.157, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Season"
+
+[node name="AddRow" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameField" type="LineEdit" parent="Margin/Rows/AddRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+placeholder_text = "New team name"
+
+[node name="AddButton" type="Button" parent="Margin/Rows/AddRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Add Team"
+
+[node name="HeaderRow" type="PanelContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Rows/HeaderRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PositionHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "#"
+horizontal_alignment = 1
+
+[node name="NameHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "TEAM"
+
+[node name="PlayedHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "P"
+horizontal_alignment = 1
+
+[node name="WinsHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "W"
+horizontal_alignment = 1
+
+[node name="DrawsHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "D"
+horizontal_alignment = 1
+
+[node name="LossesHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+text = "L"
+horizontal_alignment = 1
+
+[node name="PointsHeader" type="Label" parent="Margin/Rows/HeaderRow/Columns"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941, 0.769, 0.098, 1)
+text = "PTS"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Ladder" type="VBoxContainer" parent="Margin/Rows/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+script = ExtResource("2_ladder")
+row_scene = ExtResource("3_row")
+
+[node name="MessageLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.6, 0.694, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="WarningLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.941, 0.769, 0.098, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="ResetButton" type="Button" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 18
+text = "Reset Season"
