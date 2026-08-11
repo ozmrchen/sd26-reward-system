@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<season title="2026 Junior League">
-	<team name="Riverside Rovers" wins="4" draws="1" losses="0"/>
-	<team name="Southbank Sharks" wins="3" draws="1" losses="1"/>
-	<team name="Northgate Nomads" wins="0" draws="1" losses="4"/>
-	<team name="Eastfield Eagles" wins="2" draws="2" losses="1"/>
-	<team name="Westvale Wanderers" wins="2" draws="0" losses="3"/>
-	<team name="Hilltop United" wins="1" draws="1" losses="3"/>
+<season title="Chinese reward system">
+    <team name="Big Rovers" wins="4" draws="1" losses="0"/>
+    <team name="Southbank Sharks" wins="3" draws="1" losses="1"/>
+    <team name="Northgate Nomads" wins="0" draws="1" losses="4"/>
+    <team name="Eastfield Eagles" wins="2" draws="2" losses="1"/>
+    <team name="Westvale Wanderers" wins="2" draws="0" losses="3"/>
+    <team name="Hilltop United" wins="1" draws="1" losses="3"/>
 </season>

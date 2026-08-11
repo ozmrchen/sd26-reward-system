@@ -28,27 +28,27 @@ var season: Season = null
 
 
 func _ready() -> void:
-	ladder.result_recorded.connect(_on_result_recorded)
-	ladder.remove_requested.connect(_on_remove_requested)
-	%AddButton.pressed.connect(_on_add_pressed)
-	# Pressing Enter in the text box should do the same as clicking Add.
-	name_field.text_submitted.connect(_on_name_submitted)
-	%ResetButton.pressed.connect(_on_reset_pressed)
+    ladder.result_recorded.connect(_on_result_recorded)
+    ladder.remove_requested.connect(_on_remove_requested)
+    %AddButton.pressed.connect(_on_add_pressed)
+    # Pressing Enter in the text box should do the same as clicking Add.
+    name_field.text_submitted.connect(_on_name_submitted)
+    %ResetButton.pressed.connect(_on_reset_pressed)
 
-	load_season()
+    load_season()
 
 
 ## Use the saved copy if there is one, otherwise start from the season file that
 ## came with the project. This one "if" is the whole reason the ladder is still
 ## there tomorrow.
 func load_season() -> void:
-	if FileAccess.file_exists(save_path):
-		season = Season.load_xml(save_path)
-	else:
-		season = Season.load_xml(starting_season)
+    if FileAccess.file_exists(save_path):
+        season = Season.load_xml(save_path)
+    else:
+        season = Season.load_xml(starting_season)
 
-	title_label.text = season.title
-	refresh()
+    title_label.text = season.title
+    refresh()
 
 
 ## Rebuild the ladder on screen, check the figures make sense, and write the
@@ -62,9 +62,9 @@ func load_season() -> void:
 ## exactly one place, the two @export values above, so there is no second copy
 ## anywhere that could fall out of step with them.
 func refresh() -> void:
-	ladder.build(season.teams, points_for_win, points_for_draw)
-	warning_label.text = totals_warning()
-	season.save_xml(save_path)
+    ladder.build(season.teams, points_for_win, points_for_draw)
+    warning_label.text = totals_warning()
+    season.save_xml(save_path)
 
 
 ## Which rules does your data have to obey?
@@ -79,58 +79,58 @@ func refresh() -> void:
 ## a class reward system where points are handed out one student at a time and
 ## nothing has to balance at all.
 func totals_warning() -> String:
-	var total_wins := 0
-	var total_losses := 0
-	for team in season.teams:
-		total_wins += team.wins
-		total_losses += team.losses
-	if total_wins == total_losses:
-		return ""
-	return "Check your data: %d wins recorded, but %d losses." % [total_wins, total_losses]
+    var total_wins := 0
+    var total_losses := 0
+    for team in season.teams:
+        total_wins += team.wins
+        total_losses += team.losses
+    if total_wins == total_losses:
+        return ""
+    return "Check your data: %d wins recorded, but %d losses." % [total_wins, total_losses]
 
 
 func _on_result_recorded(team: Team, result: String) -> void:
-	team.record(result)
-	message_label.text = "%s: %s recorded." % [team.team_name, result]
-	refresh()
+    team.record(result)
+    message_label.text = "%s: %s recorded." % [team.team_name, result]
+    refresh()
 
 
 func _on_remove_requested(team: Team) -> void:
-	season.teams.erase(team)
-	message_label.text = "%s left the competition." % team.team_name
-	refresh()
+    season.teams.erase(team)
+    message_label.text = "%s left the competition." % team.team_name
+    refresh()
 
 
 func _on_add_pressed() -> void:
-	add_team(name_field.text)
+    add_team(name_field.text)
 
 
 func _on_name_submitted(submitted_text: String) -> void:
-	add_team(submitted_text)
+    add_team(submitted_text)
 
 
 ## Add a team, but only if the name is worth adding. Checking data on the way in
 ## is far easier than trying to repair it once it is stored.
 func add_team(raw_name: String) -> void:
-	var team_name := raw_name.strip_edges()
+    var team_name := raw_name.strip_edges()
 
-	if team_name == "":
-		message_label.text = "Type a team name first."
-		return
+    if team_name == "":
+        message_label.text = "Type a team name first."
+        return
 
-	for existing in season.teams:
-		if existing.team_name.to_lower() == team_name.to_lower():
-			message_label.text = "%s is already in the competition." % existing.team_name
-			return
+    for existing in season.teams:
+        if existing.team_name.to_lower() == team_name.to_lower():
+            message_label.text = "%s is already in the competition." % existing.team_name
+            return
 
-	season.teams.append(Team.new(team_name))
-	name_field.clear()
-	message_label.text = "%s joined the competition." % team_name
-	refresh()
+    season.teams.append(Team.new(team_name))
+    name_field.clear()
+    message_label.text = "%s joined the competition." % team_name
+    refresh()
 
 
 ## Delete the saved copy and start the season again from the project's file.
 func _on_reset_pressed() -> void:
-	DirAccess.remove_absolute(save_path)
-	load_season()
-	message_label.text = "Season reset."
+    DirAccess.remove_absolute(save_path)
+    load_season()
+    message_label.text = "Season reset."
