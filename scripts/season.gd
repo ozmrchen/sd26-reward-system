@@ -62,7 +62,9 @@ static func load_xml(path: String) -> Season:
 ## Write this season out as XML. Godot can read XML but has no writer, so we
 ## build the text ourselves, one line at a time.
 func save_xml(path: String) -> void:
-    var lines: Array[String] = []
+    var lines: Array[String] = [] 
+    # C638 lines 
+    # An XML file stores data in elements, marked by opening and closing tags.Elements can hold other elements so the data is nested rather than flat.
     lines.append('<?xml version="1.0" encoding="UTF-8"?>')
     lines.append('<season title="%s">' % _escape(title))
 
@@ -92,7 +94,7 @@ static func _attribute(parser: XMLParser, attribute_name: String, fallback: Stri
 ## would produce a broken file if we wrote that & straight out, so each one is
 ## swapped for its "entity". The & has to be replaced FIRST - do it later and we
 ## would go back and mangle the & in the replacements we had just added.
-static func _escape(text: String) -> String:
+static func _escape(text: String) -> String: # C613 text String
     return text \
         .replace("&", "&amp;") \
         .replace("<", "&lt;") \
