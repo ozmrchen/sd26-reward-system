@@ -33,7 +33,7 @@ func build(teams: Array[Team], win_value: int, draw_value: int) -> void:
         var row: TeamRow = row_scene.instantiate()
         # add_child() first so the row's @onready labels exist, then fill it in.
         add_child(row)
-        row.setup(ordered[i], i + 1, ordered[i].points(win_value, draw_value))
+        row.setup(ordered[i], i + 1, ordered[i].points(win_value, draw_value)) # C612 i+1
         row.result_recorded.connect(_on_result_recorded)
         row.remove_requested.connect(_on_remove_requested)
 
