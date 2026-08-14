@@ -36,15 +36,15 @@ func setup(shown_team: Team, position: int, points: int) -> void:
 
 
 func _on_win_pressed() -> void:
-	result_recorded.emit(team, "win")
+	result_recorded.emit(team, "win") # C628 win
 
 
 func _on_draw_pressed() -> void:
-	result_recorded.emit(team, "draw")
+	result_recorded.emit(team, "draw") # C628 draw
 
 
 func _on_loss_pressed() -> void:
-	result_recorded.emit(team, "loss")
+	result_recorded.emit(team, "loss") # C628 loss
 
 
 func _on_remove_pressed() -> void:
